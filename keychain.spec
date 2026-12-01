@@ -14,6 +14,8 @@ Requires:	gnupg2
 BuildArch:	noarch
 
 BuildRequires:	make
+BuildRequires:	python
+Requires:	python
 %description
 Keychain is a manager for OpenSSH, ssh.com, Sun SSH and GnuPG agents.
 It acts as a front-end to the agents, allowing you to easily have one
@@ -31,11 +33,14 @@ Hint: If you get tired of keychain, delete ~/.keychain .
 %setup -q
 
 %build
+# 3.0 is a Python zipapp. Point it at /usr/bin/python.
+export PYTHON=python
+export PYZ_INTERPRETER=/usr/bin/python
 %make
 
 %install
 install -d -m 755 %{buildroot}%{_bindir}
-install -m 755 %{name} %{buildroot}%{_bindir}
+install -m 755 %{name}.pyz %{buildroot}%{_bindir}/%{name}
 install -d -m 755 %{buildroot}%{_sysconfdir}/profile.d
 install -m 644 %{SOURCE1} %{buildroot}%{_sysconfdir}/profile.d/99%{name}.sh
 install -m 644 %{SOURCE2} %{buildroot}%{_sysconfdir}/profile.d/99%{name}.csh
@@ -43,7 +48,7 @@ install -d -m 755 %{buildroot}%{_mandir}/man1/
 install -m 644 keychain.1 %{buildroot}%{_mandir}/man1/
 
 %files
-%doc README.md ChangeLog COPYING.txt
+%doc README.md ChangeLog.md LICENSE
 %{_bindir}/*
 %{_sysconfdir}/profile.d/*
 %{_mandir}/man1/%{name}*
