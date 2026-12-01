@@ -1,6 +1,6 @@
 Summary:	Manages ssh-agent to minimise passphrase entry for ssh
 Name:		keychain
-Version:	3.0.2
+Version:	3.0.10
 Release:	1
 License:	GPLv2
 Group:		Networking/Remote access
