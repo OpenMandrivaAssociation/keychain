@@ -1,10 +1,10 @@
 Summary:	Manages ssh-agent to minimise passphrase entry for ssh
 Name:		keychain
 Version:	3.0.10
-Release:	1
+Release:	2
 License:	GPLv2
 Group:		Networking/Remote access
-Url:		https://www.funtoo.org/en/security/%{name}/intro
+Url:		https://kernel-seeds.org/projects/keychain/
 Source0:	https://github.com/funtoo/keychain/archive/%{version}.tar.gz
 Source1:	%{name}.profile.sh
 Source2:	%{name}.profile.csh
